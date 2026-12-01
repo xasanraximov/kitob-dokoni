@@ -1,0 +1,91 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+    background-color: #f4f6f8;
+}
+
+a {
+    color: #1a73e8;
+    text-decoration: none; /* tagidagi chiziqni olib tashlash */
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+table {
+    border-collapse: collapse; /* katakchalar chegarasini birlashtirish */
+    width: 100%;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.badge {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+}
+
+/* Topshiriq 7: tugma klasslari */
+.btn {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* .btn dan KEYIN yozilgani uchun qizil rang yutadi (specificity teng) */
+.btn-danger {
+    background-color: #c9554d;
+}
+
+/* Topshiriq 8 */
+.card {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 24px;
+    margin: 40px auto;
+    max-width: 400px;
+    width: 100%;
+}
+.card input{
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px
+}
+.center-page{
+display: flex;
+justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.form-action{
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.btn-cancel{
+    background-color: #6b7280;
+}
