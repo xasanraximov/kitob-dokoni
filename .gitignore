@@ -1,0 +1,12 @@
+# VS Code sozlamalari
+.vscode/
+
+# Tizim fayllari
+.DS_Store
+Thumbs.db
+
+# Log fayllar
+*.log
+
+# Maxfiy sozlamalar
+.env
