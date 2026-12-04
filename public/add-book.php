@@ -55,7 +55,7 @@
         <button type="submit" class="btn">Qidirish</button>
     </form>
 
-    <p><a href="index.html">Bosh sahifaga qaytish</a></p>
+    <p><a href="index.php">Bosh sahifaga qaytish</a></p>
 
 </body>
 </html>
