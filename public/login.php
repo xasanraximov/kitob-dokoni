@@ -24,7 +24,7 @@
             <button type="submit" class="btn">Kirish</button>
         </form>
         <p><a href="#">Parolni unutdingizmi?</a></p>
-        <p><a href="index.html">Bosh sahifaga qaytish</a></p>
+        <p><a href="index.php">Bosh sahifaga qaytish</a></p>
     </div>
 </div>  
 </body>
