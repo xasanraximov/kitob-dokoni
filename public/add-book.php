@@ -11,8 +11,8 @@
     <h1>Kitob qo'shish</h1>
 
     <!-- Fayl yuborilgani uchun: POST + enctype="multipart/form-data" -->
-    <form action="/books" method="POST" enctype="multipart/form-data">
-
+    <!-- <form action="/books" method="POST" enctype="multipart/form-data"> -->
+    <form action="save-book.php" method="POST" enctype="multipart/form-data">
         <label for="title">Kitob nomi</label>
         <input type="text" id="title" name="title" required><br><br>
 
@@ -56,6 +56,6 @@
     </form>
 
     <p><a href="index.php">Bosh sahifaga qaytish</a></p>
-
+  
 </body>
 </html>
