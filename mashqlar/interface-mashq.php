@@ -28,10 +28,10 @@ class EmptyBookRepository implements BookRepositoryInterface
     public function save(string $title): void
     {}
 }
-function KitoblarniChiqar(BookRepositoryIterface $repo): void
+function KitoblarniChiqar(BookRepositoryInterface $repo): void
 {
     foreach ($repo->all() as $kitob){
-        echo"- " . $kitob . "/n";
+        echo"- " . $kitob . "\n";
     }
 }
 echo "\nAsosiy ombor:\n";
