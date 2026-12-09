@@ -20,16 +20,16 @@
         <h1>Kitob do'koni</h1>
         <nav class="menu">
             <ul>
-                <li><a href="index.html">Bosh sahifa</a></li>
-                <li><a href="add-book.html">Kitob qo'shish</a></li>
-                <li><a href="login.html">Kirish</a></li>
+                <li><a href="index.php">Bosh sahifa</a></li>
+                <li><a href="add-book.php">Kitob qo'shish</a></li>
+                <li><a href="login.php">Kirish</a></li>
             </ul>
         </nav>
     </header>
 <!-- <div class="layout">
     <aside class="sidebar">
         <a href="index/html"> kitoblar</a>
-        <a href="add-book.html">kitob qo'shish</a>
+        <a href="add-book.php">kitob qo'shish</a>
     </aside>
     <main class="content">
         <section>

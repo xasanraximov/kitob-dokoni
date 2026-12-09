@@ -11,14 +11,14 @@
 
 <body>
     <header class="topbar">
-        <a href="index.html" class="logo">
+        <a href="index.php" class="logo">
             <img src="images.jpg" alt="Kitob do'koni logotipi" width="40">
             <span>Kitob do'koni</span> 
         </a>
         <nav class="menu">
-            <a href="index.html">bosh sahifa</a>
-            <a href="about.html">biz haqimizda</a>
-            <a href="login.html">kirish</a>
+            <a href="index.php">bosh sahifa</a>
+            <a href="about.php">biz haqimizda</a>
+            <a href="login.php">kirish</a>
         </nav>
     </header>
 
