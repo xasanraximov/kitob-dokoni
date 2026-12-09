@@ -19,7 +19,7 @@ function formatPrice(int $price): string
 }
 // echo formatPrice(60000) . "\n";
 // echo formatPrice($books[0]['price']) ."\n";
-function isExpensive(int $price): bool
+function isExpensive(int $price ): bool
 {
     return $price > 50000;
 }

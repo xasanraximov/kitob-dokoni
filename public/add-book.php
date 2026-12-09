@@ -50,7 +50,7 @@
     <hr>
 
     <!-- Qidiruv GET, chunki natijani saqlab qo'yish va ulashish mumkin bo'lishi kerak -->
-    <form action="/books" method="GET">
+    <form action="index.php" method="GET">
         <input type="search" name="q" placeholder="Kitob qidirish...">
         <button type="submit" class="btn">Qidirish</button>
     </form>

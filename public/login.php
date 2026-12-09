@@ -16,10 +16,10 @@
         <!-- Login POST, chunki parol URL'da ko'rinmasligi kerak -->
         <form action="/login" method="POST">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Email" required><br><br>
+            <input type="email" id="email" name="email" placeholder="Email" required>
 
             <label for="password">Parol</label>
-            <input type="password" id="password" name="password" placeholder="Parol" required minlength="8"><br><br>
+            <input type="password" id="password" name="password" placeholder="Parol" required minlength="8">
 
             <button type="submit" class="btn">Kirish</button>
         </form>

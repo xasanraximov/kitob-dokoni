@@ -7,28 +7,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kitob do'koni</title>
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        h1 {
-            color: red;
-        }
-    </style>
+ 
 </head>
 
 <body>
 
-    <header class="topbar">
-        <h1>Kitob do'koni</h1>
-        <nav class="menu">
-            <ul>
-                <li><a href="index.php">Bosh sahifa</a></li>
-                <li><a href="add-book.php">Kitob qo'shish</a></li>
-                <li><a href="login.php">Kirish</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="topbar">
+    <h1>Kitob do'koni</h1>
+    <nav class="menu">
+        <a href="index.php">Bosh sahifa</a>
+        <a href="add-book.php">Kitob qo'shish</a>
+        <a href="about.php">Biz haqimizda</a>
+        <a href="login.php">Kirish</a>
+    </nav>
+</header>
 <!-- <div class="layout">
     <aside class="sidebar">
-        <a href="index/html"> kitoblar</a>
+        <a href="index.html"> kitoblar</a>
         <a href="add-book.php">kitob qo'shish</a>
     </aside>
     <main class="content">
