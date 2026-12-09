@@ -89,3 +89,35 @@ justify-content: center;
 .btn-cancel{
     background-color: #6b7280;
 }
+/* Topbar va menyu (9-bob) */
+.topbar {
+    display: flex;
+    justify-content: space-between; /* sarlavha chapda, menyu o'ngda */
+    align-items: center;            /* vertikal markazda */
+    padding: 12px 24px;
+    background-color: #1f2937;
+    color: white;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.menu {
+    display: flex;
+    gap: 16px; /* linklar orasidagi masofa */
+}
+
+.menu a {
+    color: white;
+}
