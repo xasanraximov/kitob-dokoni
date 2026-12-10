@@ -60,3 +60,33 @@ try {
 
 // 2. readonly ni o'zgartirish (bu xato try/catch siz chiqadi)
 // $book1->title = 'Boshqa nom';
+class BankAccount
+{
+    private int $balance = 0;
+    public function deposit(int $amount): void
+    {
+        if ($amount <= 0) {
+            throw new InvalidArgumentException("Kiritilayotgan summa musbat bo'lishi kerak!") ;  
+        }
+        $this->balance += $amount;
+    }
+    public function withdraw(int $amount): void
+    {
+        if ($amount <=0) {
+            throw new InvalidArgumentException("Yechilayotgan summa musbat bo'lishi kerak");
+        }
+        if ($amount > $this ->balance) {
+            throw new RuntimeException("Balansda mablag' yetarli emas!;");
+        }
+        $this->balance -= $amount;
+    }
+    public function getBalance(): int
+    {
+        return $this->balance;
+    }
+}
+
+$account = new BankAccount();
+$account->deposit(100000);
+$account->withdraw(40000);
+echo "Joriy balans: " . $account->getBalance() . " so'm\n";
