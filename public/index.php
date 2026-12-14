@@ -23,7 +23,7 @@
 </header>
 <!-- <div class="layout">
     <aside class="sidebar">
-        <a href="index.html"> kitoblar</a>
+        <a href="index.php"> kitoblar</a>
         <a href="add-book.php">kitob qo'shish</a>
     </aside>
     <main class="content">
