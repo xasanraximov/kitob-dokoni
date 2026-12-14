@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\BookRepository;
-use App\JsonBookRepository;
+use App\MysqlBookRepository;
 
 function e(string $text): string
 {
@@ -14,5 +14,14 @@ function e(string $text): string
 
 function bookRepository(): BookRepository
 {
-    return new JsonBookRepository(__DIR__ . '/../data/books.json');
+    $pdo = new PDO(
+        'mysql:host=127.0.0.1;dbname=kitob_dokoni;charset=utf8mb4',
+        'root',
+        '',
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        ]
+    );
+
+    return new MysqlBookRepository($pdo);
 }
