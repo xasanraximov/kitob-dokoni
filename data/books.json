@@ -1,0 +1,32 @@
+[
+    {
+        "title": "hadislar",
+        "author": "buxoriy",
+        "genre": "history",
+        "price": 60000
+    },
+    {
+        "title": "harvard metodi",
+        "author": "vey syuin",
+        "genre": "psychology",
+        "price": 50000
+    },
+    {
+        "title": "yusufning qizi",
+        "author": "josim al umron",
+        "genre": "islamic",
+        "price": 45000
+    },
+    {
+        "title": "uyimiz jannatga aylansin",
+        "author": "ahmet bulut",
+        "genre": "islamic",
+        "price": 33000
+    },
+    {
+        "title": "hnjhn",
+        "author": "kjjmkjm",
+        "genre": "fiction",
+        "price": 5656
+    }
+]
