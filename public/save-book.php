@@ -1,37 +1,31 @@
 <?php
 
 declare(strict_types=1);
-function e(string $text): string
-{
-    return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
-}
-$title  = trim($_POST['title'] ?? '');
-$author = trim($_POST['author'] ?? '');
-$price  = (int) ($_POST['price'] ?? 0);
-// echo '<pre>';
-// var_dump($title, $author, $price);
-$errors = [];
 
-if ($title === '') {
-    $errors[] = 'Kitob nomini kiriting';
-}
+require __DIR__ . '/bootstrap.php';
 
-if ($author === '') {
-    // muallif uchun xabarni o'zingiz yozing
-    $errors[] = 'Muallifni kiriting';
-}
+use App\Book;
+use App\Genre;
 
-if ($price <= 0) {
-    $errors[] = "Narx 0 dan katta bo'lishi kerak";
-}
-
-if ($errors !== []) {
-    foreach ($errors as $error) {
-        echo '<p>' . $error . '</p>';
-    }
+$genre = Genre::tryFrom($_POST['genre'] ?? '');
+if ($genre === null) {
+    echo "Noto'g'ri janr tanlandi. <a href=\"/add-book.php\">Orqaga</a>";
     exit;
 }
 
-// echo 'Kitob saqlandi!';
-// echo "Kitob saqlandi: $title";
-echo 'Kitob saqlandi: ' . e($title);
+try {
+    $book = new Book(
+        title: trim($_POST['title'] ?? ''),
+        author: trim($_POST['author'] ?? ''),
+        genre: $genre,
+        price: (int) ($_POST['price'] ?? 0),
+    );
+
+    bookRepository()->save($book);
+
+    header('Location: /index.php');
+    exit;
+} catch (InvalidArgumentException $e) {
+    echo '<p>Xato: ' . e($e->getMessage()) . '</p>';
+    echo '<a href="/add-book.php">Orqaga</a>';
+}
