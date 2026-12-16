@@ -55,4 +55,19 @@ class JsonBookRepository implements BookRepository
         $text = json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
         file_put_contents($this->filePath, $text);
     }
+    public function search(string $query = '', ?Genre $genre = null): array
+    {
+        return array_values(array_filter(
+            $this->all(),
+            function (Book $book) use ($query, $genre): bool {
+                $matchesQuery = $query === ''
+                    || stripos($book->title, $query) !== false
+                    || stripos($book->author, $query) !== false;
+
+                $matchesGenre = $genre === null || $book->genre === $genre;
+
+                return $matchesQuery && $matchesGenre;
+            }
+        ));
+    }
 }

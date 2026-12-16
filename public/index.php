@@ -4,7 +4,13 @@ declare(strict_types=1);
 
 require __DIR__ . '/bootstrap.php';
 
-$books = bookRepository()->all();
+use App\Genre;
+
+$searchQuery = trim($_GET['q'] ?? '');
+$selectedGenreValue = $_GET['genre'] ?? '';
+$selectedGenre = Genre::tryFrom($selectedGenreValue);
+
+$books = bookRepository()->search($searchQuery, $selectedGenre);
 ?>
 <!DOCTYPE html>
 <html lang="uz">
@@ -16,6 +22,29 @@ $books = bookRepository()->all();
 <body>
     <h1>Kitoblar (Jami: <?= count($books) ?> ta)</h1>
     <a href="/add-book.php" class="btn">+ Yangi kitob</a>
+
+    <form method="GET" action="/index.php" style="margin: 16px 0; display: flex; gap: 8px; flex-wrap: wrap;">
+        <input
+            type="text"
+            name="q"
+            placeholder="Kitob nomi yoki muallif..."
+            value="<?= e($searchQuery) ?>"
+        >
+        <select name="genre">
+            <option value="">Barcha janrlar</option>
+            <?php foreach (Genre::cases() as $genre): ?>
+                <option value="<?= e($genre->value) ?>" <?= $selectedGenre === $genre ? 'selected' : '' ?>>
+                    <?= e($genre->label()) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" class="btn">Qidirish</button>
+        <?php if ($searchQuery !== '' || $selectedGenre !== null): ?>
+            <a href="/index.php" class="btn">Tozalash</a>
+        <?php endif; ?>
+    </form>
+
+    <table>
 
     <table>
         <thead>

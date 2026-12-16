@@ -30,7 +30,44 @@ class MysqlBookRepository implements BookRepository
 
         return $books;
     }
+    public function search(string $query = '', ?Genre $genre = null): array
+    {
+        $sql = 'SELECT title, author, genre, price FROM books';
+        $conditions = [];
+        $params = [];
 
+        if ($query !== '') {
+            $conditions[] = '(title LIKE :query OR author LIKE :query)';
+            $params[':query'] = '%' . $query . '%';
+        }
+
+        if ($genre !== null) {
+            $conditions[] = 'genre = :genre';
+            $params[':genre'] = $genre->value;
+        }
+
+        if ($conditions !== []) {
+            $sql .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+
+        $sql .= ' ORDER BY id DESC';
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $books = [];
+        foreach ($rows as $row) {
+            $books[] = new Book(
+                title: $row['title'],
+                author: $row['author'],
+                genre: Genre::from($row['genre']),
+                price: (int) $row['price'],
+            );
+        }
+
+        return $books;
+    }
     public function save(Book $book): void
     {
         $stmt = $this->pdo->prepare(
