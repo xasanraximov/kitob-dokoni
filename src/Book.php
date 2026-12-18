@@ -13,6 +13,7 @@ class Book
         public readonly string $author,
         public readonly Genre $genre,
         public readonly int $price,
+        public readonly ?int $id = null,
     ) {
         if (trim($title) === '') {
             throw new InvalidArgumentException('Kitob nomini kiriting');

@@ -70,4 +70,48 @@ class JsonBookRepository implements BookRepository
             }
         ));
     }
+    public function find(int $id): ?Book
+    {
+        $books = $this->all();
+        return $books[$id] ?? null;
+    }
+
+    public function update(Book $book): void
+    {
+        if ($book->id === null) {
+            return;
+        }
+
+        $books = $this->all();
+        if (isset($books[$book->id])) {
+            $books[$book->id] = $book;
+            $this->writeAll($books);
+        }
+    }
+
+    public function delete(int $id): void
+    {
+        $books = $this->all();
+        unset($books[$id]);
+        $this->writeAll(array_values($books));
+    }
+
+    /** @param Book[] $books */
+    private function writeAll(array $books): void
+    {
+        $rows = [];
+        foreach ($books as $item) {
+            $rows[] = [
+                'title'  => $item->title,
+                'author' => $item->author,
+                'genre'  => $item->genre->value,
+                'price'  => $item->price,
+            ];
+        }
+
+        file_put_contents(
+            $this->filePath,
+            json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+        );
+    }
 }

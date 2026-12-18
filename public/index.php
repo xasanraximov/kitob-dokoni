@@ -53,6 +53,7 @@ $books = bookRepository()->search($searchQuery, $selectedGenre);
                 <th>Muallif</th>
                 <th>Janr</th>
                 <th>Narxi</th>
+                <th>Amallar</th>
             </tr>
         </thead>
         <tbody>
@@ -62,12 +63,19 @@ $books = bookRepository()->search($searchQuery, $selectedGenre);
                     <td><?= e($book->author) ?></td>
                     <td><?= e($book->genre->label()) ?></td>
                     <td><?= e($book->formatPrice()) ?></td>
+                    <td style="display: flex; gap: 6px;">
+                        <a href="/edit-book.php?id=<?= e((string) $book->id) ?>" class="btn">Tahrirlash</a>
+                        <form method="POST" action="/delete-book.php" onsubmit="return confirm('Rostdan ham o‘chirmoqchimisiz?');" style="margin: 0;">
+                            <input type="hidden" name="id" value="<?= e((string) $book->id) ?>">
+                            <button type="submit" class="btn" style="background: #dc2626;">O‘chirish</button>
+                        </form>
+                    </td>
                 </tr>
             <?php endforeach; ?>
 
             <?php if ($books === []): ?>
                 <tr>
-                    <td colspan="4">Hozircha kitoblar yo'q</td>
+                    <td colspan="5">Hozircha kitoblar yo'q</td>
                 </tr>
             <?php endif; ?>
         </tbody>
