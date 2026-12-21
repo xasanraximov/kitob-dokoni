@@ -9,7 +9,7 @@ Zamonaviy PHP 8, OOP tamoyillari va PDO (MySQL) asosida qurilgan kitoblar boshqa
 - **Ma'lumotlar bazasi** — MySQL 8 + PDO (`Prepared Statements` orqali SQL injection himoyasi)
 - **Xavfsizlik va Validation** — `InvalidArgumentException` (`try/catch`) hamda `htmlspecialchars()` orqali XSS himoyasi
 
-## Ishga tushirish
-```bash
-composer dump-autoload
-php -S localhost:8000 -t public
+## O'rnatish
+1. Repository'ni klon qiling va bog'liqliklarni o'rnating:
+   ```bash
+   composer dump-autoload

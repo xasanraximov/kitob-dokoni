@@ -45,8 +45,6 @@ $books = bookRepository()->search($searchQuery, $selectedGenre);
     </form>
 
     <table>
-
-    <table>
         <thead>
             <tr>
                 <th>Nomi</th>
